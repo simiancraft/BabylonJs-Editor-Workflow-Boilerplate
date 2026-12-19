@@ -546,19 +546,19 @@ As it stands, this scaffold is not completely done and structured the way it wil
 In the root of the `web-project` is where we will open a terminal. for the purposes of this tutorial, I am assuming a few things
 
 1. you already have some familiarity with a javascript web project. You understand what a `package.json` is and what `node_modules` are. If you don't, spend some time to read up on that. The web is very full of good resources about this, and that's out of the scope of this tutorial.
-2. your environment is already provisioned to run `node` and either `yarn` or `npm`. For this tutorial I am using `yarn`, but `npm` works just as well!
+2. your environment is already provisioned to run `node` and [`bun`](https://bun.sh/). For this tutorial I am using `bun`, but `npm` works just as well!
 
 In the `web-project` directory run this command in a proper terminal:
 
 ```bash
-yarn install && yarn build && yarn run webserver
+bun install && bun run build && bun run webserver
 ```
 
 This command will do the following:
 
-1. `yarn install` - install your dependencies into the `node_modules` directory, as you'd expect
-2. `yarn build` - create a distributable build of the _typescript files only_ in the `build` folder. This means it does not copy assets, just makes the javascript.
-3. `yarn run webserver` - start up a static webserver on port `1338`. You can now see your project running on [`localhost:1338`](http://localhost:1338/).
+1. `bun install` - install your dependencies into the `node_modules` directory, as you'd expect
+2. `bun run build` - create a distributable build of the _typescript files only_ in the `build` folder. This means it does not copy assets, just makes the javascript.
+3. `bun run webserver` - start up a static webserver on port `1338`. You can now see your project running on [`localhost:1338`](http://localhost:1338/).
 
 ![localhost-optimized](https://user-images.githubusercontent.com/954596/59164861-7f9bd980-8ad8-11e9-97b3-36d5cd648480.gif)
 Check [`localhost:1338`](http://localhost:1338/), you should see your scene working.
@@ -627,7 +627,7 @@ Now our project is basically laid out correctly, but we need to actually put the
 |-📁 src
 |   `-- game.ts
 |-- tsconfig.json
-`-- yarn.lock
+`-- bun.lock
 ```
 
 Do this exact same process again for `Space-Scene`. Be careful to navigate to the correct directory.
@@ -669,7 +669,7 @@ Your project needs to resemble this:
     📁 src
     |   `-- game.ts
     |-- tsconfig.json
-    `-- yarn.lock
+    `-- bun.lock
 ```
 
 - In the editor Projects: The Scenes have a `scene.editorproject` at the root, all assets in a `scene` folder.
@@ -890,13 +890,13 @@ export default class Game {
 }
 ```
 
-This is quite similar to before with a small change. We added the correct path to the two scenes. If your webserver was running, end it and run `yarn build && yarn run webserver` to rebuild and check the new paths.
+This is quite similar to before with a small change. We added the correct path to the two scenes. If your webserver was running, end it and run `bun run build && bun run webserver` to rebuild and check the new paths.
 
 Go ahead and check, Rainy-Day should load.
 
 ![image](https://user-images.githubusercontent.com/954596/59168147-2b095600-8afa-11e9-8e39-fb453339f4e8.png)
 
-Stop the server. Now change `currentScene` to the `Space-Scene`. `yarn build && yarn run webserver`
+Stop the server. Now change `currentScene` to the `Space-Scene`. `bun run build && bun run webserver`
 
 ```ts
 const rainyDay = `./scenes/Rainy-Day/`;
@@ -915,7 +915,7 @@ Check the Space Scene. Use `F12` to open the inspector. If you get the same scen
 Now, henceforth, you should follow this workflow carefully.
 
 1. To open a scene, always double click the `scene.editorproject` in the right scene folder in the `editor-projects`
-2. Also, start up the webserver from the `web-project` directory.
+2. Also, start up the webserver from the `web-project` directory. If you just cloned this repo, run `bun install` there first, then `bun run webserver`.
 3. Make whatever changes you wish in the editor. When it looks right in the editor
    - carefully use `Project` > `Save Project As...` and navigate to the Scene folder in `editor-projects`
    - use `Scene` > `Export Final Scene and Assets...` and navigate to the Scene folder in `web-project`
